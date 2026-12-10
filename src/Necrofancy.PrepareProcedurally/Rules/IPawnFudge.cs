@@ -5,9 +5,5 @@ namespace Necrofancy.PrepareProcedurally.Rules;
 
 public interface IPawnFudge
 {
-    IEnumerable<Hack> TeamwideGeneratorFudges(EditorContext context);
-
-    void FudgePawnGenerationInTeam(Fudging fudging);
-
-    void FudgeSoloPawnGeneration(Fudging fudging);
+    void FudgePawnGeneration(Fudging fudging);
 }

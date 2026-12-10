@@ -5,6 +5,7 @@ using Necrofancy.PrepareProcedurally.Solving.Backgrounds;
 namespace Necrofancy.PrepareProcedurally.Rules;
 
 public class VanillaChoices(
+    Func<PawnKindDef> getMemberKind,
     IReadOnlyList<BackstoryDef> allBackstories,
     IReadOnlyList<TraitDef> allTraits,
     IReadOnlyList<PawnBio> allBios,
@@ -100,7 +101,7 @@ public class VanillaChoices(
 
     private static bool IsCreepTrait(TraitDef def) => def.GetGenderSpecificCommonality(Gender.None) == 0;
 
-    private static ImpliedPawnDetails GetImplications(PawnSlot slot, bool childhood = true, bool adulthood = true)
+    private ImpliedPawnDetails GetImplications(PawnSlot slot, bool childhood = true, bool adulthood = true)
     {
         var required = WorkTags.None;
         var disabled = WorkTags.None;
@@ -140,7 +141,7 @@ public class VanillaChoices(
         }
 
         return new ImpliedPawnDetails(
-            KindDef: Faction.OfPlayer.def.basicMemberKind,
+            KindDef: getMemberKind(),
             RequestedTraits: slot.RequiredTraits,
             BackstoryTraits: backstoryTraits,
             DisallowedTraits: disallowedTraits,

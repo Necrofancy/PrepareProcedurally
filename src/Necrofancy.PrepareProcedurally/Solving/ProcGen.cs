@@ -18,19 +18,16 @@ public static class ProcGen
         var finalSkills = BackstorySolver.FigureOutPassions(backgrounds, allPassions, maxPassionPoints);
         var fudger = teamRebalance.RuleSet.Fudger;
 
-        using (EditSequence.Apply(fudger.TeamwideGeneratorFudges(teamRebalance.Editor)))
+        foreach (var slot in teamRebalance.GetUnlockedSlots())
         {
-            foreach (var slot in teamRebalance.GetUnlockedSlots())
-            {
-                if (!finalSkills[slot.Index].HasValue)
-                    continue;
-                var background = backgrounds[slot.Index];
-                var skills = finalSkills[slot.Index].Value;
+            if (!finalSkills[slot.Index].HasValue)
+                continue;
+            var background = backgrounds[slot.Index];
+            var skills = finalSkills[slot.Index].Value;
 
-                var fudging = new Fudging(slot, background, skills);
+            var fudging = new Fudging(slot, background, skills);
 
-                fudger.FudgePawnGenerationInTeam(fudging);
-            }
+            fudger.FudgePawnGeneration(fudging);
         }
     }
 
@@ -46,6 +43,6 @@ public static class ProcGen
 
         var fudger = custom.Rules.Fudger;
         var fudging = new Fudging(custom.Slot, background, finalSkills);
-        fudger.FudgeSoloPawnGeneration(fudging);
+        fudger.FudgePawnGeneration(fudging);
     }
 }

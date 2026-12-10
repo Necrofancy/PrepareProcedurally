@@ -17,5 +17,6 @@ public record Fudging(
     SkillFinalizationResult Skills
 )
 {
+    public EditorContext Context => Slot.Context;
     [CanBeNull] public PawnBio SolidBio => Slot.SolidBio ?? ChosenPossibility.Bio;
 }

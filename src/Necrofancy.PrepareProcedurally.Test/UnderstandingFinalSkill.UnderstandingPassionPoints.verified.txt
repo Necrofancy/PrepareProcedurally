@@ -1,0 +1,22 @@
+﻿[
+  Effective Passion Points 0.0: 0000000 (0.000%%),
+  Effective Passion Points 0.5: 0000000 (0.000%%),
+  Effective Passion Points 1.0: 0000232 (0.023%%),
+  Effective Passion Points 1.5: 0001135 (0.114%%),
+  Effective Passion Points 2.0: 0004804 (0.480%%),
+  Effective Passion Points 2.5: 0016415 (1.641%%),
+  Effective Passion Points 3.0: 0044331 (4.433%%),
+  Effective Passion Points 3.5: 0091772 (9.177%%),
+  Effective Passion Points 4.0: 0149602 (14.960%%),
+  Effective Passion Points 4.5: 0191737 (19.174%%),
+  Effective Passion Points 5.0: 0191412 (19.141%%),
+  Effective Passion Points 5.5: 0150136 (15.014%%),
+  Effective Passion Points 6.0: 0091408 (9.141%%),
+  Effective Passion Points 6.5: 0044340 (4.434%%),
+  Effective Passion Points 7.0: 0016529 (1.653%%),
+  Effective Passion Points 7.5: 0004878 (0.488%%),
+  Effective Passion Points 8.0: 0001076 (0.108%%),
+  Effective Passion Points 8.5: 0000163 (0.016%%),
+  Effective Passion Points 9.0: 0000030 (0.003%%),
+  Effective Passion Points 9.5: 0000000 (0.000%%)
+]

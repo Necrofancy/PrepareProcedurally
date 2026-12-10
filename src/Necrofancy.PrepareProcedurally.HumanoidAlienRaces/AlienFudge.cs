@@ -6,11 +6,6 @@ namespace Necrofancy.PrepareProcedurally.HumanoidAlienRaces;
 
 public class AlienFudge : Fudge
 {
-    public override IEnumerable<Hack> TeamwideGeneratorFudges(EditorContext context)
-    {
-        yield break;
-    }
-
     protected override IEnumerable<Hack> PawnSpecificFudges(Fudging fudging)
     {
         yield break;

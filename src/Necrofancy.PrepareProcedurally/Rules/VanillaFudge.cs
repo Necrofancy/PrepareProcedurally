@@ -1,4 +1,3 @@
-using Necrofancy.PrepareProcedurally.Editing;
 using Necrofancy.PrepareProcedurally.Solving;
 using Necrofancy.PrepareProcedurally.Solving.Skills;
 using Necrofancy.PrepareProcedurally.Solving.StateEdits;
@@ -7,16 +6,11 @@ namespace Necrofancy.PrepareProcedurally.Rules;
 
 public sealed class VanillaFudge : Fudge
 {
-    public override IEnumerable<Hack> TeamwideGeneratorFudges(EditorContext context)
-    {
-        foreach (var raceAgeHack in HackFactory.AgePropertiesForEachRace(context.PawnKindAdultAges))
-            yield return raceAgeHack;
-
-        yield return HackFactory.SelectedMelaninRange(context.MelaninRange);
-    }
-
     protected override IEnumerable<Hack> PawnSpecificFudges(Fudging fudging)
     {
+        foreach (var raceAgeHack in HackFactory.AgePropertiesForEachRace(fudging.Slot.Context.PawnKindAdultAges))
+            yield return raceAgeHack;
+        yield return HackFactory.MelaninRangesForEachRace(fudging.Context.CurrentFaction, fudging.Slot.Context.MelaninRange);
         yield return HackFactory.MakeBackstoryShuffleable(fudging.ChosenPossibility.Background.Childhood);
         yield return HackFactory.MakeBackstoryShuffleable(fudging.ChosenPossibility.Background.Adulthood);
         yield return HackFactory.ForceRequiredTraits(fudging, fudging.ChosenPossibility.Background.Childhood);

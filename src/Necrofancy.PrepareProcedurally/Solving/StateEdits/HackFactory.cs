@@ -1,3 +1,4 @@
+using Necrofancy.PrepareProcedurally.Editing;
 using Necrofancy.PrepareProcedurally.Rules;
 using Necrofancy.PrepareProcedurally.Solving.Backgrounds;
 using Necrofancy.PrepareProcedurally.Solving.Skills;
@@ -22,9 +23,9 @@ public static class HackFactory
         }
     }
 
-    public static Hack SelectedMelaninRange(FloatRange range)
+    public static Hack MelaninRangesForEachRace(FactionDef faction, FloatRange range)
     {
-        return Hack.FieldWithValue(Faction.OfPlayer.def, nameof(FactionDef.melaninRange), range);
+        return Hack.FieldWithValue(faction, nameof(FactionDef.melaninRange), range);
     }
 
     public static IEnumerable<Hack> ForAdjustingPawnBackstory(Fudging fudged, PawnPossibility possible)

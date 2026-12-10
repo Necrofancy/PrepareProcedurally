@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "RimWorld": {
+      "commandName": "Project",
+      "environmentVariables": {
+      }
+    }
+  }
+}

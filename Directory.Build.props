@@ -116,11 +116,30 @@
         </Otherwise>
     </Choose>
 
-    <PropertyGroup Label="Test Project Specific Changes" Condition="$(MSBuildProjectName.EndsWith('.Test'))">
-        <!--Test runners typically need copy-local assemblies as well as a dependency file typically-->
-        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-        <GenerateDependencyFile>true</GenerateDependencyFile>
-    </PropertyGroup>
+    <Choose>
+        <When Condition="$(MSBuildProjectName.EndsWith('.Test'))">
+            <PropertyGroup Label="Test Project Specific Changes">
+                <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+                <GenerateDependencyFile>true</GenerateDependencyFile>
+            </PropertyGroup>
+        </When>
+        <Otherwise>
+            <PropertyGroup Label="Launch Assumptions">
+                <RimworldInstallsDir Condition="'$(RimworldInstallsDir)' == ''">$(HOME)/SteamCMD/Rimworld</RimworldInstallsDir>
+                <RimworldDir>$(RimworldInstallsDir)/$(RimworldVersion)</RimworldDir>
+                <RimworldExe>$(RimworldDir)/RimWorldLinux</RimworldExe>
+                <LocalSaveDataDir>$(RimworldDir)/LocalSave</LocalSaveDataDir>
+            </PropertyGroup>
+            <PropertyGroup Label="Waylith Changes Linux Executable Name" Condition="$(IsWaylith)">
+                <RimworldExe>$(RimworldDir)/RimWorld</RimworldExe>
+            </PropertyGroup>
+            <PropertyGroup Label="Launch Settings">
+                <RunCommand>$(RimworldExe)</RunCommand>
+                <RunArguments>-savedatafolder="$(LocalSaveDataDir)" -logfile "$(LocalSaveDataDir)/rimworld_log.txt"</RunArguments>
+                <RunWorkingDirectory>$(RimworldDir)</RunWorkingDirectory>
+            </PropertyGroup>
+        </Otherwise>
+    </Choose>
 
     <PropertyGroup Label="Version-Specifying Intermediates">
         <!--OBJ between Unity and Waylith will break horribly if kept the same-->

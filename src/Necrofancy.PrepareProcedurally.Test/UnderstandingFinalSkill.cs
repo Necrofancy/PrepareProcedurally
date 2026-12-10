@@ -26,20 +26,58 @@ namespace Necrofancy.PrepareProcedurally.Test
         };
 
         [Fact]
-        public void BruteForceDistributions()
+        public Task UnderstandingAnimalsSkillChance()
         {
+            using var randState = new ConstantRandSeed(123456);
+            const int total = 1000000;
             int[] skills = new int[16];
-            const int rolls = 10000000;
+            const int rolls = total;
             for (int i = 0; i < rolls; i++)
             {
                 int num = (int)Rand.ByCurve(LevelRandomCurve);
                 skills[num]++;
             }
 
+            var finalTally = new List<string>(skills.Length);
             for (int i = 0; i < 16; i++)
             {
-                testOutputHelper.WriteLine($"{i}\t{skills[i]}");
+                var count = skills[i];
+                float percent = (float)count / total;
+                var message = $"Animals Skill {i:00}    {count:00000000}   ({percent:P}%))";
+                finalTally.Add(message);
             }
+
+            return Verifier.Verify(finalTally);
+        }
+
+        [Fact]
+        public Task UnderstandingPassionPoints()
+        {
+            using var randState = new ConstantRandSeed(123456);
+
+            int[] counts = new int[20];
+            const int rolls = 1000000;
+            for (int i = 0; i < rolls; i++)
+            {
+                // this is what a generation will come up with.
+                float value = 5f + Mathf.Clamp(Rand.Gaussian(), -4f, 4f);
+
+                int unitOfPointFive = (int)(value * 2);
+                counts[unitOfPointFive]++;
+            }
+
+            List<string> totals = [];
+            float pointsUsable = 0;
+            foreach (var count in counts)
+            {
+                var percent = (float)count / rolls;
+                var message = $"Effective Passion Points {pointsUsable:F1}: {count:0000000} ({percent:P}%)";
+                totals.Add(message);
+                testOutputHelper.WriteLine(message);
+                pointsUsable += 0.5f;
+            }
+
+            return Verifier.Verify(totals);
         }
 
         [Fact]

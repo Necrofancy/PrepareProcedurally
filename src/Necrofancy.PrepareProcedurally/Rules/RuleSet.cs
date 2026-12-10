@@ -13,13 +13,14 @@ public record RuleSet(IRaceRules RaceRules, IPawnChoices Choices, IPawnFudge Fud
 
     private static RuleSet CreateVanillaSettings()
     {
+        var getPawnKindDef = () => Faction.OfPlayer.def.basicMemberKind;
         var backstories = DefDatabase<BackstoryDef>.AllDefsListForReading;
         var traits = DefDatabase<TraitDef>.AllDefsListForReading;
         var bios = SolidBioDatabase.allBios;
         IReadOnlyList<BackstoryCategoryFilter> GetFilters() => Faction.OfPlayer.def.backstoryFilters;
 
         var rules = new VanillaRules();
-        var choices = new VanillaChoices(backstories, traits, bios, GetFilters);
+        var choices = new VanillaChoices(getPawnKindDef, backstories, traits, bios, GetFilters);
         var fudge =  new VanillaFudge();
         return new RuleSet(rules, choices, fudge);
     }

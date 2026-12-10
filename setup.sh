@@ -50,7 +50,7 @@ fi
 # Each version supported by Prepare Procedurally.
 VERSIONS=( "1.4" "1.5" "1.6" "1.7" )
 # BETA version labels of Rimworld to download.
-BETAS=( "version-1.4.3901" "version-1.5" "public" "unstable" )
+BETAS=( "version-1.4.3901" "version-1.5" "version-1.6" "public" )
 # HumanoidAlienRace versions versioned by which assembly to look at for PrepareProcedurally builds.
 ALIEN_RACE_COMPAT=( "1.4" "1.5" "1.6" "1.7" )
 

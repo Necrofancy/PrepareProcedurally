@@ -44,6 +44,10 @@ public class EditorContext
         timerForRandomizing.Reset();
     }
 
+    public FactionDef CurrentFaction { get; init; }
+
+    public IReadOnlyList<PawnKindDef> Kinds { get; init; }
+
     public IReadOnlyList<PawnSlot> Slots { get; }
 
     public PawnSlot this[int index] => Slots[index];
@@ -198,6 +202,7 @@ public class EditorContext
     {
         var pawnList = Find.GameInitData.startingAndOptionalPawns;
         var pawnCount = Find.GameInitData.startingPawnCount;
+        var pawnKinds = PrepareMod.Settings.RuleSet.RaceRules.PawnKindsFor(Faction.OfPlayer.def);
 
         void Randomize(EditorContext editor)
         {
@@ -210,7 +215,9 @@ public class EditorContext
         return new EditorContext(pawnList, pawnCount, Randomize, PrepareMod.Settings)
         {
             AllPassions = DefDatabase<SkillDef>.AllDefsListForReading
-                .Select(SkillPassionSelection.CreateFromSkill).ToList()
+                .Select(SkillPassionSelection.CreateFromSkill).ToList(),
+            CurrentFaction = Faction.OfPlayer.def,
+            Kinds = [.. pawnKinds],
         };
     }
 

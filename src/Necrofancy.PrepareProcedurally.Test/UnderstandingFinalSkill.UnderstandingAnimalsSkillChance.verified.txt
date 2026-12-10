@@ -1,0 +1,18 @@
+﻿[
+  Animals Skill 00    00152648   (15.265%%)),
+  Animals Skill 01    00203047   (20.305%%)),
+  Animals Skill 02    00204343   (20.434%%)),
+  Animals Skill 03    00202953   (20.295%%)),
+  Animals Skill 04    00118635   (11.863%%)),
+  Animals Skill 05    00031137   (3.114%%)),
+  Animals Skill 06    00025488   (2.549%%)),
+  Animals Skill 07    00020326   (2.033%%)),
+  Animals Skill 08    00014891   (1.489%%)),
+  Animals Skill 09    00009530   (0.953%%)),
+  Animals Skill 10    00006040   (0.604%%)),
+  Animals Skill 11    00004800   (0.480%%)),
+  Animals Skill 12    00003374   (0.337%%)),
+  Animals Skill 13    00002108   (0.211%%)),
+  Animals Skill 14    00000680   (0.068%%)),
+  Animals Skill 15    00000000   (0.000%%))
+]

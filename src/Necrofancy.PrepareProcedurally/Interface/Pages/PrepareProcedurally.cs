@@ -50,7 +50,7 @@ public class PrepareProcedurally : Page
             SettingsUiUtility.ForEditor.DoWindowContents(textRect);
             SkillPassionSelectionUiUtility.DoWindowContents(skillSelectRect, Editor.AllPassions);
 
-            Text.Font = GameFont.Tiny;
+            Text.Font = GameFont.Medium;
             Widgets.Label(lower, CustomizePawnSkillsLabel.Translate());
 
             var table = new MaplessPawnTable(PawnTableDefOf.PrepareProcedurallyResults, GetStartingPawns,
