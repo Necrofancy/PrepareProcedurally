@@ -33,7 +33,8 @@ public class BackstorySearch : Dialog_Search<BackstoryOption>
         this.onSelect = onSelect;
         position = UI.MousePositionOnUIInverted + CreationOffset;
         searchResults = new SortedList<string, BackstoryOption>(StringComparer.InvariantCultureIgnoreCase);
-        SearchSet = backstories;
+        // hack because Dialog_Search always skips the first item in SearchSet
+        SearchSet = [default, ..backstories];
     }
 
     private bool ShowRemove => existing is not null && !searchResults.Any();
@@ -89,6 +90,8 @@ public class BackstorySearch : Dialog_Search<BackstoryOption>
 
     protected override void TryAddElement(BackstoryOption option)
     {
+        if (option is null)
+            return;
         var key = LookupString(option);
         if (listedBackstories.Add(key) && BackstoryOptionMatches(option))
         {
