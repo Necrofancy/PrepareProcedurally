@@ -35,7 +35,7 @@ public record BackstorySelectionParameters(
     {
         return new BackstorySelectionParameters(
             PossibilitySpace.AvoidingAlreadyUsedStories(slot, teamRebalance.RuleSet.Choices, doneSoFar),
-            weightSystem,
+            weightSystem.PenalizingRepeatedForcedTraits(doneSoFar),
             teamRebalance.StorySelection
         );
     }
